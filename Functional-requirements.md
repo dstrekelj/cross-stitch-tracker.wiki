@@ -12,7 +12,7 @@ _Stitch_ &mdash; A stitch is the basic unit of sewing or embroidery. It refers t
 
 As a user, I want to create a Pattern, so that I can design my cross-stitch project.
 
-#### U1F1 - The user creates a new Pattern
+#### U1S1 - The user creates a new Pattern
 
 ##### Main success scenario
 
@@ -63,7 +63,7 @@ b. The system alerts the user to fix the provided information
 c. Main success scenario continues from step 2c
 ```
 
-#### U1F2 - The user opens an existing Pattern
+#### U1S2 - The user opens an existing Pattern
 
 ##### Main success scenario
 
@@ -76,7 +76,7 @@ c. Main success scenario continues from step 2c
 4. The system displays the selected Pattern on the UI
 ```
 
-#### U1F3 - The user adds a Stitch to the Pattern
+#### U1S3 - The user adds a Stitch to the Pattern
 
 ##### Main success scenario
 
@@ -89,7 +89,7 @@ c. Main success scenario continues from step 2c
 3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### U1F4 - The user changes a Stitch on the Pattern
+#### U1S4 - The user changes a Stitch on the Pattern
 
 ##### Main success scenario
 
@@ -102,7 +102,7 @@ c. Main success scenario continues from step 2c
 3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### U1F5 - The user removes a Stitch from the Pattern
+#### U1S5 - The user removes a Stitch from the Pattern
 
 ```
 1. The user requests the system to remove a Stitch on the Pattern providing the information:
@@ -111,32 +111,44 @@ c. Main success scenario continues from step 2c
 3. The system displays the Pattern on the UI without the Stitch
 ```
 
-### U2 - Pattern management
+### U2 - The user can manage Patterns
 
 As a user, I want to manage my Patterns, so that I can organise my cross-stitch projects.
 
-#### U2F1 - The user exports a Pattern to a standardised file format
+#### U2S1 - The user exports a Pattern to a standardised file format
 
 ##### Main success scenario
 
 ```
-1.
+1. The user requests the system to export the Pattern to a standardised file format
+2. The system serialises the Pattern and all information related to it in its current state to a standardised file format
+3. The system displays a UI that prompts the user to:
+3a. Choose the location of the exported file on the user's device file system
+3b. Enter the name of the exported file
+4. The user completes the prompt
+5. The system saves the exported file to the chosen location on the user's device file system using the entered file name
+6. The system alerts the user that the export was successful
 ```
 
-#### U2F2 - The user imports a Pattern from a standardised file format
+#### U2S2 - The user imports a Pattern from a standardised file format
 
 ##### Main success scenario
 
-
 ```
-1.
+1. The user requests the system to import the Pattern from a standardised file format
+2. The system displays a UI that prompts the user to:
+2a. Choose the location of the file to import from on the user's device file system
+3. The user completes the prompt
+4. The system deserialises the imported file format into a Pattern and all information related to it
+5. The system displays the Pattern on the UI
+6. The system alerts the user that the import was successful
 ```
 
-### U3 - Image-to-pattern conversion
+### U3 - The user can create a Pattern from an image
 
 As a user, I want to convert an image into a pattern, so that I can save time drawing a pattern for the image by hand.
 
-#### U3F1 - The user creates a Pattern from an image in the clipboard
+#### U3S1 - The user creates a Pattern from an image in the clipboard
 
 ##### Main success scenario
 
@@ -144,7 +156,7 @@ As a user, I want to convert an image into a pattern, so that I can save time dr
 1.
 ```
 
-#### U3F2 - The user creates a Pattern from an image at a URL
+#### U3S2 - The user creates a Pattern from an image at a URL
 
 ##### Main success scenario
 
@@ -152,7 +164,7 @@ As a user, I want to convert an image into a pattern, so that I can save time dr
 1.
 ```
 
-#### U3F3 - The user creates a Pattern from an image on the device
+#### U3S3 - The user creates a Pattern from an image on the device
 
 ##### Main success scenario
 
@@ -160,34 +172,74 @@ As a user, I want to convert an image into a pattern, so that I can save time dr
 1.
 ```
 
-### Embroidery thread management
+### U4 - The user can manage an inventory of embroidery threads
 
 As a user, I want to manage the embroidery thread in my inventory, so that I can keep stock and replenish embroidery threads ahead of new projects.
 
-#### Acceptance criteria
+#### U4S1 - The user adds embroidery thread to the inventory
 
-An embroidery thread can be created with the manufacturer's colour code and length.
+##### Main success scenario
 
-An embroidery thread can be edited.
+```
+1.
+```
 
-An embroidery thread can be removed.
+#### U4S2 - The user changes embroidery thread in the inventory
 
-### Colour chart management
+##### Main success scenario
 
-As a user,
-I want to map the colour values of image pixels to embroidery thread colours,
-so that I can more accurately represent the original image's colours in the cross-stitch.
+```
+1.
+```
 
-#### Acceptance criteria
+#### U4S3 - The user removes embroidery thread from the inventory
 
-A colour chart can be created with a name and a list of zero or more colour-mappings. A colour-mapping links a computer colour value to an embroidery thread manufacturer's colour code.
+##### Main success scenario
 
-A colour chart can be stored.
+```
+1.
+```
 
-A colour chart can be edited.
+### U5 - The user can manage a colour chart
 
-A colour chart can be removed.
+As a user, I want to map the colour values of image pixels to embroidery thread colours, so that I can more accurately represent the original image's colours in the cross-stitch.
 
-A colour chart can be exported to a standardised file format.
+#### U5S1 - The user adds a colour mapping to the colour chart
 
-A colour chart can be imported from a standardised file format.
+##### Main success scenario
+
+```
+1.
+```
+
+#### U5S2 - The user changes a colour mapping in the colour chart
+
+##### Main success scenario
+
+```
+1.
+```
+
+#### U5S3 - The user removes a colour mapping from the colour chart
+
+##### Main success scenario
+
+```
+1.
+```
+
+#### U5S4 - The user exports the colour chart to a standardised file format.
+
+##### Main success scenario
+
+```
+1.
+```
+
+#### U5S5 - The user imports the colour chart from a standardised file format.
+
+##### Main success scenario
+
+```
+1.
+```
