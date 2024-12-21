@@ -63,7 +63,7 @@ b. The system alerts the user to fix the provided information
 c. Main success scenario continues from step 2c
 ```
 
-#### U1F2 - The user can open an existing Pattern
+#### U1F2 - The user opens an existing Pattern
 
 ##### Main success scenario
 
@@ -76,37 +76,46 @@ c. Main success scenario continues from step 2c
 4. The system displays the selected Pattern on the UI
 ```
 
-#### U1F3 - The user can add a Stitch to the Pattern
+#### U1F3 - The user adds a Stitch to the Pattern
 
 ##### Main success scenario
 
 ```
 1. The user requests the system to add a Stitch to the Pattern providing the information:
-1a. The 2D coordinate of the Stitch on the pattern
-1b. The Stitch type: cross-stitch, half-stitch, quarter-stitch, three-quarter stitch
+1a. The position of the Stitch on the pattern
+1b. The Stitch type (one of): cross-stitch, half-stitch, quarter-stitch, three-quarter stitch
 1c. The Stitch unique symbol
-2.
+2. The system stores the Stitch on the Pattern
+3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### U1F4 - The user can change a Stitch on the Pattern
+#### U1F4 - The user changes a Stitch on the Pattern
 
 ##### Main success scenario
 
 ```
-1.
+1. The user requests the system to change a Stitch on the Pattern providing the information:
+1a. The position of the Stitch on the pattern
+1b. The Stitch type (one of): cross-stitch, half-stitch, quarter-stitch, three-quarter stitch
+1c. The Stitch unique symbol
+2. The system updates the Stitch on the Pattern
+3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### U1F5 - The user can remove a Stitch from the Pattern
+#### U1F5 - The user removes a Stitch from the Pattern
 
 ```
-1.
+1. The user requests the system to remove a Stitch on the Pattern providing the information:
+1a. The position of the Stitch on the pattern
+2. The system removes the Stitch on the Pattern
+3. The system displays the Pattern on the UI without the Stitch
 ```
 
 ### U2 - Pattern management
 
-As a user, I want to manage my patterns, so that I can organise my cross-stitch projects.
+As a user, I want to manage my Patterns, so that I can organise my cross-stitch projects.
 
-#### U2F1 - The user can export a Pattern to a standardised file format
+#### U2F1 - The user exports a Pattern to a standardised file format
 
 ##### Main success scenario
 
@@ -114,7 +123,7 @@ As a user, I want to manage my patterns, so that I can organise my cross-stitch 
 1.
 ```
 
-#### U2F2 - The user can import a Pattern from a standardised file format
+#### U2F2 - The user imports a Pattern from a standardised file format
 
 ##### Main success scenario
 
@@ -123,23 +132,37 @@ As a user, I want to manage my patterns, so that I can organise my cross-stitch 
 1.
 ```
 
-### Image-to-pattern conversion
+### U3 - Image-to-pattern conversion
 
-As a user,
-I want to convert an image into a pattern,
-so that I can save time drawing a pattern for the image by hand.
+As a user, I want to convert an image into a pattern, so that I can save time drawing a pattern for the image by hand.
 
-#### Acceptance criteria 
+#### U3F1 - The user creates a Pattern from an image in the clipboard
 
-Convert image from clipboard into a pattern
-Convert image from URL into a pattern
-Convert image from device into a pattern
+##### Main success scenario
+
+```
+1.
+```
+
+#### U3F2 - The user creates a Pattern from an image at a URL
+
+##### Main success scenario
+
+```
+1.
+```
+
+#### U3F3 - The user creates a Pattern from an image on the device
+
+##### Main success scenario
+
+```
+1.
+```
 
 ### Embroidery thread management
 
-As a user,
-I want to manage the embroidery thread in my inventory,
-so that I can keep stock and replenish embroidery threads ahead of new projects.
+As a user, I want to manage the embroidery thread in my inventory, so that I can keep stock and replenish embroidery threads ahead of new projects.
 
 #### Acceptance criteria
 
