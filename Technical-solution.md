@@ -1,0 +1,1 @@
+This page contains the technical solution for the cross-stitch-tracker project.
