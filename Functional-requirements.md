@@ -6,64 +6,59 @@ _Pattern_ &mdash; A cross-stitch pattern is a rectangular canvas made up of zero
 
 _Stitch_ &mdash; A stitch is the basic unit of sewing or embroidery. It refers to the individual loop or pass of thread through fabric or other material.
 
-## Features
+## Features and scenarios
 
-### U1 - The user can create a new Pattern
+### F1 - The user can create a new Pattern
 
-As a user, I want to create a Pattern, so that I can design my cross-stitch project.
+As a user, I want to create a new pattern with specific dimensions, so that I can start a personalized project.
 
-#### U1S1 - The user creates a new Pattern
+#### F1S1 - The user creates a new Pattern
 
 ##### Main success scenario
 
 ```
 1. The user requests the system to create a new Pattern
-2. The system displays a UI that prompts the user to:
-2a. Enter the Pattern name
-2b. Enter the Pattern width
-2c. Enter the Pattern height
-2c. Submit the request to create the Pattern
-3. The user completes the prompt
-4. The system determines the entered information to be correct:
-4a. The Pattern name contains a number of valid characters that is within the bounds of the minimum and maximum
-4b. The Pattern width is within the bounds of a minimum and maximum value
-4c. The Pattern height is within the bounds of a minimum and maximum value
-5. The system displays the newly created Pattern on the UI
+2. The system displays a UI that prompts the user to input:
+2a. The Pattern name
+2b. The Pattern width (number of stitches)
+2c. The Pattern height (number of stitches)
+3. The user inputs valid data
+4. The user confirms the request by completing the prompt
+5. The system validates the input data:
+5a. The Pattern name contains valid characters, and its length is within allowable limits
+5b. The Pattern width is within allowable limits
+5c. The Pattern height is within allowable limits
+6. The system proceeds to create a new Pattern:
+6a. Create an empty Pattern of the given width and height
+6b. Display the empty Pattern on the UI to make it the active pattern
+6b. Display the Pattern name on the UI to indicate it as the active Pattern
+6d. Inform the user that the Pattern was created successfully
+
 ```
 
 ##### Extension 1a: The user has unsaved work on the active Pattern
 
 ```
 1. The system informs the user that unsaved work on the active Pattern will be lost, and prompts the user to confirm the request
-2. The user confirms the request
+2. The user confirms the request by completing the prompt
 3. Main success scenario continues from step 2
 ```
 
-##### Extension 4a1: The Pattern name is invalid
+##### Extension 5a: The system determines one or more input data to be invalid
 
 ```
-a. The system determines that the Pattern name contains disallowed characters or is outside of the bounds of a minimum and maximum length
-b. The system alerts the user to fix the provided information
-c. Main success scenario continues from step 2a
+1. The system informs the user of the invalid data, why it is invalid, and how to correct it
+2. Main success scenario continues from step 3
 ```
 
-##### Extension 4b1: The Pattern width is invalid
+##### Extension 6a: The system fails to create a new Pattern
 
 ```
-a. The system determines that the Pattern width is not within the bounds of a minimum and maximum value
-b. The system alerts the user to fix the provided information
-c. Main success scenario continues from step 2b
+1. The system alerts the user of the error that occurred and caused it to fail to create a new Pattern
+2. Main success scenario terminates
 ```
 
-##### Extension 4c2: The Pattern height is invalid
-
-```
-a. The system determines that the Pattern width is not within the bounds of a minimum and maximum value
-b. The system alerts the user to fix the provided information
-c. Main success scenario continues from step 2c
-```
-
-#### U1S2 - The user opens an existing Pattern
+#### F1S2 - The user opens an existing Pattern
 
 ##### Main success scenario
 
@@ -76,7 +71,7 @@ c. Main success scenario continues from step 2c
 4. The system displays the selected Pattern on the UI
 ```
 
-#### U1S3 - The user adds a Stitch to the Pattern
+#### F1S3 - The user adds a Stitch to the Pattern
 
 ##### Main success scenario
 
@@ -89,7 +84,7 @@ c. Main success scenario continues from step 2c
 3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### U1S4 - The user changes a Stitch on the Pattern
+#### F1S4 - The user changes a Stitch on the Pattern
 
 ##### Main success scenario
 
@@ -102,7 +97,7 @@ c. Main success scenario continues from step 2c
 3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### U1S5 - The user removes a Stitch from the Pattern
+#### F1S5 - The user removes a Stitch from the Pattern
 
 ```
 1. The user requests the system to remove a Stitch on the Pattern providing the information:
@@ -111,11 +106,11 @@ c. Main success scenario continues from step 2c
 3. The system displays the Pattern on the UI without the Stitch
 ```
 
-### U2 - The user can manage Patterns
+### F2 - The user can manage Patterns
 
 As a user, I want to manage my Patterns, so that I can organise my cross-stitch projects.
 
-#### U2S1 - The user exports a Pattern to a standardised file format
+#### F2S1 - The user exports a Pattern to a standardised file format
 
 ##### Main success scenario
 
@@ -130,7 +125,7 @@ As a user, I want to manage my Patterns, so that I can organise my cross-stitch 
 6. The system alerts the user that the export was successful
 ```
 
-#### U2S2 - The user imports a Pattern from a standardised file format
+#### F2S2 - The user imports a Pattern from a standardised file format
 
 ##### Main success scenario
 
@@ -144,19 +139,11 @@ As a user, I want to manage my Patterns, so that I can organise my cross-stitch 
 6. The system alerts the user that the import was successful
 ```
 
-### U3 - The user can create a Pattern from an image
+### F3 - The user can create a Pattern from an image
 
-As a user, I want to convert an image into a pattern, so that I can save time drawing a pattern for the image by hand.
+As a user, I want to convert an image into a Pattern, so that I can save time drawing a pattern for the image by hand.
 
-#### U3S1 - The user creates a Pattern from an image in the clipboard
-
-##### Main success scenario
-
-```
-1.
-```
-
-#### U3S2 - The user creates a Pattern from an image at a URL
+#### F3S1 - The user creates a Pattern from an image in the clipboard
 
 ##### Main success scenario
 
@@ -164,7 +151,7 @@ As a user, I want to convert an image into a pattern, so that I can save time dr
 1.
 ```
 
-#### U3S3 - The user creates a Pattern from an image on the device
+#### F3S2 - The user creates a Pattern from an image at a URL
 
 ##### Main success scenario
 
@@ -172,11 +159,19 @@ As a user, I want to convert an image into a pattern, so that I can save time dr
 1.
 ```
 
-### U4 - The user can manage an inventory of embroidery threads
+#### F3S3 - The user creates a Pattern from an image on the device
+
+##### Main success scenario
+
+```
+1.
+```
+
+### F4 - The user can manage an inventory of embroidery threads
 
 As a user, I want to manage the embroidery thread in my inventory, so that I can keep stock and replenish embroidery threads ahead of new projects.
 
-#### U4S1 - The user adds embroidery thread to the inventory
+#### F4S1 - The user adds embroidery thread to the inventory
 
 ##### Main success scenario
 
@@ -184,7 +179,7 @@ As a user, I want to manage the embroidery thread in my inventory, so that I can
 1.
 ```
 
-#### U4S2 - The user changes embroidery thread in the inventory
+#### F4S2 - The user changes embroidery thread in the inventory
 
 ##### Main success scenario
 
@@ -192,7 +187,7 @@ As a user, I want to manage the embroidery thread in my inventory, so that I can
 1.
 ```
 
-#### U4S3 - The user removes embroidery thread from the inventory
+#### F4S3 - The user removes embroidery thread from the inventory
 
 ##### Main success scenario
 
@@ -200,11 +195,11 @@ As a user, I want to manage the embroidery thread in my inventory, so that I can
 1.
 ```
 
-### U5 - The user can manage a colour chart
+### F5 - The user can manage a colour chart
 
 As a user, I want to map the colour values of image pixels to embroidery thread colours, so that I can more accurately represent the original image's colours in the cross-stitch.
 
-#### U5S1 - The user adds a colour mapping to the colour chart
+#### F5S1 - The user adds a colour mapping to the colour chart
 
 ##### Main success scenario
 
@@ -212,7 +207,7 @@ As a user, I want to map the colour values of image pixels to embroidery thread 
 1.
 ```
 
-#### U5S2 - The user changes a colour mapping in the colour chart
+#### F5S2 - The user changes a colour mapping in the colour chart
 
 ##### Main success scenario
 
@@ -220,7 +215,7 @@ As a user, I want to map the colour values of image pixels to embroidery thread 
 1.
 ```
 
-#### U5S3 - The user removes a colour mapping from the colour chart
+#### F5S3 - The user removes a colour mapping from the colour chart
 
 ##### Main success scenario
 
@@ -228,7 +223,7 @@ As a user, I want to map the colour values of image pixels to embroidery thread 
 1.
 ```
 
-#### U5S4 - The user exports the colour chart to a standardised file format.
+#### F5S4 - The user exports the colour chart to a standardised file format.
 
 ##### Main success scenario
 
@@ -236,10 +231,70 @@ As a user, I want to map the colour values of image pixels to embroidery thread 
 1.
 ```
 
-#### U5S5 - The user imports the colour chart from a standardised file format.
+#### F5S5 - The user imports the colour chart from a standardised file format.
 
 ##### Main success scenario
 
 ```
 1.
+```
+
+### F6 - The user can track progress on a Pattern
+
+As a user, I want to mark the stitches I made on my cross-stitch project, so that I can keep track of my progress.
+
+#### F6S1 - The user marks a stitch as stitched
+
+##### Main success scenario
+
+```
+1. The user requests a specific Stitch on the Pattern to be marked as stitched
+2. The system validates the Stitch can be marked as stitched:
+2a. The Stitch exists on the Pattern
+2b. The Stitch is not already marked as stitched
+3. The system proceeds to:
+3a. Update the status of the Stitch to stitched
+3b. Display the Stitch as stitched to visually differentiate it from the unstitched Stitches
+```
+
+##### Extension 2a: The system determines the Stitch cannot be marked as stitched
+
+```
+1. The system alerts the user that an invalid Stitch was requested to be marked as stitched
+2. Main success scenario continues from step 1
+```
+
+##### Extension 3a: The system fails to mark the Stitch as stitched
+
+```
+1. The system alerts the user of the error that occurred and caused it to fail to mark the Stitch as stitched
+2. Main success scenario terminates
+```
+
+#### F6S2 - The user marks a stitch as unstitched
+
+##### Main success scenario
+
+```
+1. The user requests a specific Stitch on the Pattern to be marked as unstitched
+2. The system validates the Stitch can be marked as unstitched:
+2a. The Stitch exists on the Pattern
+2b. The Stitch is not already marked as unstitched
+3. The system proceeds to:
+3a. Update the status of the Stitch to unstitched
+3b. Display the Stitch as unstitched to visually differentiate it from the stitched Stitches
+```
+
+##### Extension 2a: The system determines the Stitch cannot be marked as unstitched
+
+```
+1. The system alerts the user that an invalid Stitch was requested to be marked as unstitched
+2. Main success scenario continues from step 1
+```
+
+##### Extension 3a: The system fails to mark the Stitch as unstitched
+
+```
+1. The system alerts the user of the error that occurred and caused it to fail to mark the Stitch as unstitched
+2. Main success scenario terminates
 ```
