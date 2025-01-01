@@ -8,7 +8,7 @@ _Stitch_ &mdash; A stitch is the basic unit of sewing or embroidery. It refers t
 
 ## Features and scenarios
 
-### F1 - The user can create a new Pattern
+### F1 - Pattern creation
 
 As a user, I want to create a new pattern with specific dimensions, so that I can start a personalized project.
 
@@ -106,7 +106,7 @@ As a user, I want to create a new pattern with specific dimensions, so that I ca
 3. The system displays the Pattern on the UI without the Stitch
 ```
 
-### F2 - The user can manage Patterns
+### F2 - Pattern management
 
 As a user, I want to manage my Patterns, so that I can organise my cross-stitch projects.
 
@@ -139,7 +139,7 @@ As a user, I want to manage my Patterns, so that I can organise my cross-stitch 
 6. The system alerts the user that the import was successful
 ```
 
-### F3 - The user can create a Pattern from an image
+### F3 - Creating patterns from images
 
 As a user, I want to convert an image into a Pattern, so that I can save time drawing a pattern for the image by hand.
 
@@ -167,7 +167,7 @@ As a user, I want to convert an image into a Pattern, so that I can save time dr
 1.
 ```
 
-### F4 - The user can manage an inventory of embroidery threads
+### F4 - Embroidery thread inventory management
 
 As a user, I want to manage the embroidery thread in my inventory, so that I can keep stock and replenish embroidery threads ahead of new projects.
 
@@ -195,7 +195,7 @@ As a user, I want to manage the embroidery thread in my inventory, so that I can
 1.
 ```
 
-### F5 - The user can manage a colour chart
+### F5 - Colour chart management
 
 As a user, I want to map the colour values of image pixels to embroidery thread colours, so that I can more accurately represent the original image's colours in the cross-stitch.
 
@@ -239,7 +239,7 @@ As a user, I want to map the colour values of image pixels to embroidery thread 
 1.
 ```
 
-### F6 - The user can track progress on a Pattern
+### F6 - Progress tracking
 
 As a user, I want to mark the stitches I made on my cross-stitch project, so that I can keep track of my progress.
 
