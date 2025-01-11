@@ -2,11 +2,254 @@ Welcome to the cross-stitch-tracker wiki!
 
 ## Glossary
 
-_Pattern_ &mdash; A cross-stitch pattern is a rectangular canvas made up of zero or more stitches laid out on a square grid.
+_Chart_ &mdash; The foundational grid or framework on which the design (Pattern) is placed. It represents the canvas where each square corresponds to a potential Stitch location.
 
-_Stitch_ &mdash; A stitch is the basic unit of sewing or embroidery. It refers to the individual loop or pass of thread through fabric or other material.
+_Pattern_ &mdash; The specific design or artwork applied to the Chart. It details the visual elements, including colours and stitch types, that will fill the Chart's grid.
+
+_Stitch_ &mdash; The basic unit of sewing or embroidery. It refers to the individual loop or pass of thread through fabric or other material. Stitches are aligned in a grid Pattern, with each Stitch covering one square of the grid.
+
+_System_ &mdash; The complete cross-stitch tracker application, encompassing all components that work together to provide users with the functionality to create and manage cross-stitch projects.
+
+_User_ &mdash; An individual who interacts with the cross-stitch tracker application to create, manage, and track cross-stitch projects.
 
 ## Features and scenarios
+
+### Fx - Application shell
+
+#### FxSx - ...
+
+### Fx - Chart management
+
+#### FxSx - The User creates a new Chart
+
+##### ⏹️ Preconditions
+
+- N/A
+
+##### 🔫 Trigger event
+
+The User requests the System to create a new Chart using the System's UI.
+
+##### ✅ Main success scenario
+
+```
+1. The System checks if a new Chart can be created
+1a. It confirms a Chart is not already active
+2. The System displays a UI prompting the User to input Chart properties:
+2a. Name
+2b. Author
+2c. Width (number of stitches)
+2d. Height (number of stitches)
+3. The User completes the prompt:
+3a. It inputs valid data
+3b. It confirms the request to create a new Chart
+4. The System validates the input data:
+4a. Name contains valid characters, and its length is within allowable limits
+4b. Author contains valid characters, and its length is within allowable limits
+4c. Width is an integer within allowable limits
+4d. Height is an integer within allowable limits
+5. The System proceeds to create a new Chart:
+5a. It displays a square grid that has Height number of rows and Width number of columns
+5b. It displays an indicator highlighting the centre row and column
+5c. It displays an indicator highlighting every 10th row and column
+5d. It displays the Chart properties
+5d1. Name
+5d2. Author
+5d3. Width
+5d4. Height
+6. The System hides the prompt UI
+7. The System alerts the user the Chart was created successfully
+```
+
+##### 💣 Extension 1a1. The System has an active Chart
+
+```
+a. The System confirms a Chart is already active
+b. The System displays a UI informing the User that unsaved changes will be lost and requests confirmation for creating a new Chart
+c. The User confirms the request
+d. The System hides the confirmation UI
+e. Main success scenario continues from step 2
+```
+
+##### 💣 Extension 1a1c. The User cancels the request to confirm creating a new Chart
+
+```
+1. The User cancels the request to confirm creating a new Chart
+2. The System hides the confirmation UI
+3. Main success scenario terminates
+```
+
+##### 💣 Extension 3b1. The User cancels the request to create a new Chart
+
+```
+a. The User cancels the request to create a new Chart
+b. The System hides the prompt UI
+c. Main success scenario terminates
+```
+
+##### 💣 Extension 4a1. Name contains invalid characters or its length is not within allowed limits
+
+```
+a. The System determines Name to contain invalid characters or its length not to be within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+##### 💣 Extension 4b1. Author contains invalid characters or its length is not within allowed limits
+
+```
+a. The System determines Name to contain invalid characters or its length not to be within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+##### 💣 Extension 4c1. Width is not an integer or within allowed limits
+
+```
+a. The System determines Width is not an integer or within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+##### 💣 Extension 4d1. Height is not an integer or within allowed limits
+
+```
+a. The System determines Height is not an integer or within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+#### FxSx - The User modifies the active Chart's Name
+
+##### ⏹️ Preconditions
+
+- The System has an active Chart
+
+##### 🔫 Trigger event
+
+The User requests the System to modify the active Chart using the System's UI.
+
+##### ✅ Main success scenario
+
+```
+1. ...
+```
+
+##### 💣 Extension ...
+
+```
+...
+```
+
+#### FxSx - The User modifies the active Chart's Author
+
+##### ⏹️ Preconditions
+
+- The System has an active Chart
+
+##### 🔫 Trigger event
+
+The User requests the System to modify the active Chart using the System's UI.
+
+##### ✅ Main success scenario
+
+```
+1. ...
+```
+
+##### 💣 Extension ...
+
+```
+...
+```
+
+#### FxSx - The User modifies the active Chart's Width
+
+##### ⏹️ Preconditions
+
+- The System has an active Chart
+
+##### 🔫 Trigger event
+
+The User requests the System to modify the active Chart using the System's UI.
+
+##### ✅ Main success scenario
+
+```
+1. ...
+```
+
+##### 💣 Extension ...
+
+```
+...
+```
+
+#### FxSx - The User modifies the active Chart's Height
+
+##### ⏹️ Preconditions
+
+- The System has an active Chart
+
+##### 🔫 Trigger event
+
+The User requests the System to modify the active Chart using the System's UI.
+
+##### ✅ Main success scenario
+
+```
+1. ...
+```
+
+##### 💣 Extension ...
+
+```
+...
+```
+
+#### FxSx - The User saves the active Chart
+
+##### ⏹️ Preconditions
+
+- The System has an active Chart
+
+##### 🔫 Trigger event
+
+The User requests the System to save the active Chart using the System's UI.
+
+##### ✅ Main success scenario
+
+```
+1. ...
+```
+
+##### 💣 Extension ...
+
+```
+...
+```
+
+#### FxSx - The user loads a Chart
+
+##### ⏹️ Preconditions
+
+- ...
+
+##### 🔫 Trigger event
+
+The User requests the System to load a Chart using the System's UI.
+
+##### ✅ Main success scenario
+
+```
+1. ...
+```
+
+##### 💣 Extension ...
+
+```
+...
+```
 
 ### F1 - Pattern creation
 
