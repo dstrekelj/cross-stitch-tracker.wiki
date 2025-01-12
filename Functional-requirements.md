@@ -12,25 +12,23 @@ _System_ &mdash; The complete cross-stitch tracker application, encompassing all
 
 _User_ &mdash; An individual who interacts with the cross-stitch tracker application to create, manage, and track cross-stitch projects.
 
-## Features and scenarios
+## Fx - Application shell
 
-### Fx - Application shell
+### FxSx - ...
 
-#### FxSx - ...
+## F1 - Chart management
 
-### Fx - Chart management
+### F1S1 - The User creates a new Chart
 
-#### FxSx - The User creates a new Chart
-
-##### ⏹️ Preconditions
+⏹️ **Preconditions**
 
 - N/A
 
-##### 🔫 Trigger event
+🔫 **Trigger event**
 
 The User requests the System to create a new Chart using the System's UI.
 
-##### ✅ Main success scenario
+✅ **Main success scenario**
 
 ```
 1. The System checks if a new Chart can be created
@@ -49,7 +47,7 @@ The User requests the System to create a new Chart using the System's UI.
 4c. Width is an integer within allowable limits
 4d. Height is an integer within allowable limits
 5. The System proceeds to create a new Chart:
-5a. It displays a square grid that has Height number of rows and Width number of columns
+5a. It displays a square grid with an origin in the top left corner that has Height number of rows and Width number of columns
 5b. It displays an indicator highlighting the centre row and column
 5c. It displays an indicator highlighting every 10th row and column
 5d. It displays the Chart properties
@@ -57,11 +55,12 @@ The User requests the System to create a new Chart using the System's UI.
 5d2. Author
 5d3. Width
 5d4. Height
+5e. It sets the newly created Chart as the active Chart
 6. The System hides the prompt UI
 7. The System alerts the user the Chart was created successfully
 ```
 
-##### 💣 Extension 1a1. The System has an active Chart
+💣 **Extension 1a1. The System has an active Chart**
 
 ```
 a. The System confirms a Chart is already active
@@ -71,7 +70,7 @@ d. The System hides the confirmation UI
 e. Main success scenario continues from step 2
 ```
 
-##### 💣 Extension 1a1c. The User cancels the request to confirm creating a new Chart
+💣 **Extension 1a1c. The User cancels the request to confirm creating a new Chart**
 
 ```
 1. The User cancels the request to confirm creating a new Chart
@@ -79,7 +78,7 @@ e. Main success scenario continues from step 2
 3. Main success scenario terminates
 ```
 
-##### 💣 Extension 3b1. The User cancels the request to create a new Chart
+💣 **Extension 3b1. The User cancels the request to create a new Chart**
 
 ```
 a. The User cancels the request to create a new Chart
@@ -87,7 +86,7 @@ b. The System hides the prompt UI
 c. Main success scenario terminates
 ```
 
-##### 💣 Extension 4a1. Name contains invalid characters or its length is not within allowed limits
+💣 **Extension 4a1. Name contains invalid characters or its length is not within allowed limits**
 
 ```
 a. The System determines Name to contain invalid characters or its length not to be within allowed limits
@@ -95,7 +94,7 @@ b. The System informs the User of the error
 c. Main success scenario continues from step 3a
 ```
 
-##### 💣 Extension 4b1. Author contains invalid characters or its length is not within allowed limits
+💣 **Extension 4b1. Author contains invalid characters or its length is not within allowed limits**
 
 ```
 a. The System determines Name to contain invalid characters or its length not to be within allowed limits
@@ -103,7 +102,7 @@ b. The System informs the User of the error
 c. Main success scenario continues from step 3a
 ```
 
-##### 💣 Extension 4c1. Width is not an integer or within allowed limits
+💣 **Extension 4c1. Width is not an integer or within allowed limits**
 
 ```
 a. The System determines Width is not an integer or within allowed limits
@@ -111,7 +110,7 @@ b. The System informs the User of the error
 c. Main success scenario continues from step 3a
 ```
 
-##### 💣 Extension 4d1. Height is not an integer or within allowed limits
+💣 **Extension 4d1. Height is not an integer or within allowed limits**
 
 ```
 a. The System determines Height is not an integer or within allowed limits
@@ -119,158 +118,158 @@ b. The System informs the User of the error
 c. Main success scenario continues from step 3a
 ```
 
-#### FxSx - The User modifies the active Chart's Name
+### F1S2 - The User modifies the active Chart's properties
 
-##### ⏹️ Preconditions
+⏹️ **Preconditions**
 
 - The System has an active Chart
 
-##### 🔫 Trigger event
+🔫 **Trigger event**
 
 The User requests the System to modify the active Chart using the System's UI.
 
-##### ✅ Main success scenario
+✅ **Main success scenario**
 
 ```
-1. ...
+1. The System displays a UI prompting the User to input Chart properties:
+1a. Name
+1b. Author
+1c. Width (number of stitches)
+1d. Height (number of stitches)
+2. The System prefills the inputs with the active Chart's properties
+3. The User completes the prompt:
+3a. It inputs valid data
+3b. It confirms the request to modify the active Chart's properties
+4. The System validates the input data:
+4a. Name contains valid characters, and its length is within allowable limits
+4b. Author contains valid characters, and its length is within allowable limits
+4c. Width is an integer within allowable limits
+4d. Height is an integer within allowable limits
+5. The System proceeds to modify the active Chart:
+5a. It displays a square grid with an origin in the top left corner that has Height number of rows and Width number of columns
+5b. It displays an indicator highlighting the centre row and column
+5c. It displays an indicator highlighting every 10th row and column
+5d. It displays an indicator highlighting the bounds of the grid
+5e. It displays the Chart properties
+5e1. Name
+5e2. Author
+5e3. Width
+5e4. Height
+6. The System hides the prompt UI
+7. The System alerts the user the Chart was modified successfully
 ```
 
-##### 💣 Extension ...
+💣 **Extension 3b1. The User cancels the request to modify the active Chart**
 
 ```
-...
+a. The User cancels the request to modify the active Chart
+b. The System hides the prompt UI
+c. Main success scenario terminates
 ```
 
-#### FxSx - The User modifies the active Chart's Author
+💣 **Extension 4a1. Name contains invalid characters or its length is not within allowed limits**
 
-##### ⏹️ Preconditions
+```
+a. The System determines Name to contain invalid characters or its length not to be within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+💣 **Extension 4b1. Author contains invalid characters or its length is not within allowed limits**
+
+```
+a. The System determines Name to contain invalid characters or its length not to be within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+💣 **Extension 4c1. Width is not an integer or within allowed limits**
+
+```
+a. The System determines Width is not an integer or within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+💣 **Extension 4d1. Height is not an integer or within allowed limits**
+
+```
+a. The System determines Height is not an integer or within allowed limits
+b. The System informs the User of the error
+c. Main success scenario continues from step 3a
+```
+
+💣 **Extension 5a1. Width and/or Height are smaller after modification**
+
+```
+a. The System determines Width and/or Height are smaller after modification
+b. The System displays a square grid with an origin in the top left corner that has Height number of rows and Width number of columns
+c. The System displays an indicator highlighting Stitches that are out of bounds of the newly resized grid
+d. Main success scenario continues from step 5b
+```
+
+### F1S3 - The User saves the active Chart
+
+⏹️ **Preconditions**
 
 - The System has an active Chart
 
-##### 🔫 Trigger event
-
-The User requests the System to modify the active Chart using the System's UI.
-
-##### ✅ Main success scenario
-
-```
-1. ...
-```
-
-##### 💣 Extension ...
-
-```
-...
-```
-
-#### FxSx - The User modifies the active Chart's Width
-
-##### ⏹️ Preconditions
-
-- The System has an active Chart
-
-##### 🔫 Trigger event
-
-The User requests the System to modify the active Chart using the System's UI.
-
-##### ✅ Main success scenario
-
-```
-1. ...
-```
-
-##### 💣 Extension ...
-
-```
-...
-```
-
-#### FxSx - The User modifies the active Chart's Height
-
-##### ⏹️ Preconditions
-
-- The System has an active Chart
-
-##### 🔫 Trigger event
-
-The User requests the System to modify the active Chart using the System's UI.
-
-##### ✅ Main success scenario
-
-```
-1. ...
-```
-
-##### 💣 Extension ...
-
-```
-...
-```
-
-#### FxSx - The User saves the active Chart
-
-##### ⏹️ Preconditions
-
-- The System has an active Chart
-
-##### 🔫 Trigger event
+🔫 **Trigger event**
 
 The User requests the System to save the active Chart using the System's UI.
 
-##### ✅ Main success scenario
+✅ **Main success scenario**
 
 ```
 1. ...
 ```
 
-##### 💣 Extension ...
+💣 **Extension ...**
 
 ```
 ...
 ```
 
-#### FxSx - The user loads a Chart
+### F1S4 - The user loads a Chart
 
-##### ⏹️ Preconditions
+⏹️ **Preconditions**
 
 - ...
 
-##### 🔫 Trigger event
+🔫 **Trigger event**
 
 The User requests the System to load a Chart using the System's UI.
 
-##### ✅ Main success scenario
+✅ **Main success scenario**
 
 ```
 1. ...
 ```
 
-##### 💣 Extension ...
+💣 **Extension ...**
 
 ```
 ...
 ```
 
-### F1 - Pattern creation
+## F2 - Pattern creation
 
-As a user, I want to create a new pattern with specific dimensions, so that I can start a personalized project.
+### F2S1 - The user creates a new Pattern
 
-#### F1S1 - The user creates a new Pattern
+⏹️ **Preconditions**
 
-##### Main success scenario
+- The System has an active Chart
+
+🔫 **Trigger event**
 
 ```
-1. The user requests the system to create a new Pattern
+1. The user requests the system to create a new Pattern on the active Chart
 2. The system displays a UI that prompts the user to input:
 2a. The Pattern name
-2b. The Pattern width (number of stitches)
-2c. The Pattern height (number of stitches)
 3. The user inputs valid data
 4. The user confirms the request by completing the prompt
 5. The system validates the input data:
 5a. The Pattern name contains valid characters, and its length is within allowable limits
-5b. The Pattern width is within allowable limits
-5c. The Pattern height is within allowable limits
 6. The system proceeds to create a new Pattern:
 6a. Create an empty Pattern of the given width and height
 6b. Display the empty Pattern on the UI to make it the active pattern
@@ -279,7 +278,7 @@ As a user, I want to create a new pattern with specific dimensions, so that I ca
 
 ```
 
-##### Extension 1a: The user has unsaved work on the active Pattern
+**Extension 1a: The user has unsaved work on the active Pattern**
 
 ```
 1. The system informs the user that unsaved work on the active Pattern will be lost, and prompts the user to confirm the request
@@ -287,23 +286,23 @@ As a user, I want to create a new pattern with specific dimensions, so that I ca
 3. Main success scenario continues from step 2
 ```
 
-##### Extension 5a: The system determines one or more input data to be invalid
+**Extension 5a: The system determines one or more input data to be invalid**
 
 ```
 1. The system informs the user of the invalid data, why it is invalid, and how to correct it
 2. Main success scenario continues from step 3
 ```
 
-##### Extension 6a: The system fails to create a new Pattern
+**Extension 6a: The system fails to create a new Pattern**
 
 ```
 1. The system alerts the user of the error that occurred and caused it to fail to create a new Pattern
 2. Main success scenario terminates
 ```
 
-#### F1S2 - The user opens an existing Pattern
+### F1S2 - The user opens an existing Pattern
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1. The user requests the system to open an existing Pattern
@@ -314,9 +313,9 @@ As a user, I want to create a new pattern with specific dimensions, so that I ca
 4. The system displays the selected Pattern on the UI
 ```
 
-#### F1S3 - The user adds a Stitch to the Pattern
+### F1S3 - The user adds a Stitch to the Pattern
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1. The user requests the system to add a Stitch to the Pattern providing the information:
@@ -327,9 +326,9 @@ As a user, I want to create a new pattern with specific dimensions, so that I ca
 3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### F1S4 - The user changes a Stitch on the Pattern
+### F1S4 - The user changes a Stitch on the Pattern
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1. The user requests the system to change a Stitch on the Pattern providing the information:
@@ -340,7 +339,9 @@ As a user, I want to create a new pattern with specific dimensions, so that I ca
 3. The system displays the Stitch on the Pattern on the UI
 ```
 
-#### F1S5 - The user removes a Stitch from the Pattern
+### F1S5 - The user removes a Stitch from the Pattern
+
+**Main success scenario**
 
 ```
 1. The user requests the system to remove a Stitch on the Pattern providing the information:
@@ -349,13 +350,13 @@ As a user, I want to create a new pattern with specific dimensions, so that I ca
 3. The system displays the Pattern on the UI without the Stitch
 ```
 
-### F2 - Pattern management
+## Fx - Pattern management
 
 As a user, I want to manage my Patterns, so that I can organise my cross-stitch projects.
 
-#### F2S1 - The user exports a Pattern to a standardised file format
+### FxS1 - The user exports a Pattern to a standardised file format
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1. The user requests the system to export the Pattern to a standardised file format
@@ -368,9 +369,9 @@ As a user, I want to manage my Patterns, so that I can organise my cross-stitch 
 6. The system alerts the user that the export was successful
 ```
 
-#### F2S2 - The user imports a Pattern from a standardised file format
+### FxS2 - The user imports a Pattern from a standardised file format
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1. The user requests the system to import the Pattern from a standardised file format
@@ -382,113 +383,111 @@ As a user, I want to manage my Patterns, so that I can organise my cross-stitch 
 6. The system alerts the user that the import was successful
 ```
 
-### F3 - Creating patterns from images
+## Fx - Creating patterns from images
 
 As a user, I want to convert an image into a Pattern, so that I can save time drawing a pattern for the image by hand.
 
-#### F3S1 - The user creates a Pattern from an image in the clipboard
+### FxS1 - The user creates a Pattern from an image in the clipboard
 
-##### Main success scenario
-
-```
-1.
-```
-
-#### F3S2 - The user creates a Pattern from an image at a URL
-
-##### Main success scenario
+**Main success scenario**
 
 ```
 1.
 ```
 
-#### F3S3 - The user creates a Pattern from an image on the device
+### FxS2 - The user creates a Pattern from an image at a URL
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1.
 ```
 
-### F4 - Embroidery thread inventory management
+### FxS3 - The user creates a Pattern from an image on the device
+
+**Main success scenario**
+
+```
+1.
+```
+
+## Fx - Embroidery thread inventory management
 
 As a user, I want to manage the embroidery thread in my inventory, so that I can keep stock and replenish embroidery threads ahead of new projects.
 
-#### F4S1 - The user adds embroidery thread to the inventory
+### FxS1 - The user adds embroidery thread to the inventory
 
-##### Main success scenario
-
-```
-1.
-```
-
-#### F4S2 - The user changes embroidery thread in the inventory
-
-##### Main success scenario
+**Main success scenario**
 
 ```
 1.
 ```
 
-#### F4S3 - The user removes embroidery thread from the inventory
+### FxS2 - The user changes embroidery thread in the inventory
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1.
 ```
 
-### F5 - Colour chart management
+### FxS3 - The user removes embroidery thread from the inventory
+
+**Main success scenario**
+
+```
+1.
+```
+
+## Fx - Colour chart management
 
 As a user, I want to map the colour values of image pixels to embroidery thread colours, so that I can more accurately represent the original image's colours in the cross-stitch.
 
-#### F5S1 - The user adds a colour mapping to the colour chart
+### FxS1 - The user adds a colour mapping to the colour chart
 
-##### Main success scenario
-
-```
-1.
-```
-
-#### F5S2 - The user changes a colour mapping in the colour chart
-
-##### Main success scenario
+**Main success scenario**
 
 ```
 1.
 ```
 
-#### F5S3 - The user removes a colour mapping from the colour chart
+### FxS2 - The user changes a colour mapping in the colour chart
 
-##### Main success scenario
-
-```
-1.
-```
-
-#### F5S4 - The user exports the colour chart to a standardised file format.
-
-##### Main success scenario
+**Main success scenario**
 
 ```
 1.
 ```
 
-#### F5S5 - The user imports the colour chart from a standardised file format.
+### FxS3 - The user removes a colour mapping from the colour chart
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1.
 ```
 
-### F6 - Progress tracking
+### FxS4 - The user exports the colour chart to a standardised file format.
 
-As a user, I want to mark the stitches I made on my cross-stitch project, so that I can keep track of my progress.
+**Main success scenario**
 
-#### F6S1 - The user marks a stitch as stitched
+```
+1.
+```
 
-##### Main success scenario
+### FxS5 - The user imports the colour chart from a standardised file format.
+
+**Main success scenario**
+
+```
+1.
+```
+
+## Fx - Progress tracking
+
+### FxS1 - The user marks a stitch as stitched
+
+**Main success scenario**
 
 ```
 1. The user requests a specific Stitch on the Pattern to be marked as stitched
@@ -500,23 +499,23 @@ As a user, I want to mark the stitches I made on my cross-stitch project, so tha
 3b. Display the Stitch as stitched to visually differentiate it from the unstitched Stitches
 ```
 
-##### Extension 2a: The system determines the Stitch cannot be marked as stitched
+**Extension 2a: The system determines the Stitch cannot be marked as stitched**
 
 ```
 1. The system alerts the user that an invalid Stitch was requested to be marked as stitched
 2. Main success scenario continues from step 1
 ```
 
-##### Extension 3a: The system fails to mark the Stitch as stitched
+**Extension 3a: The system fails to mark the Stitch as stitched**
 
 ```
 1. The system alerts the user of the error that occurred and caused it to fail to mark the Stitch as stitched
 2. Main success scenario terminates
 ```
 
-#### F6S2 - The user marks a stitch as unstitched
+### FxS2 - The user marks a stitch as unstitched
 
-##### Main success scenario
+**Main success scenario**
 
 ```
 1. The user requests a specific Stitch on the Pattern to be marked as unstitched
@@ -528,14 +527,14 @@ As a user, I want to mark the stitches I made on my cross-stitch project, so tha
 3b. Display the Stitch as unstitched to visually differentiate it from the stitched Stitches
 ```
 
-##### Extension 2a: The system determines the Stitch cannot be marked as unstitched
+**Extension 2a: The system determines the Stitch cannot be marked as unstitched**
 
 ```
 1. The system alerts the user that an invalid Stitch was requested to be marked as unstitched
 2. Main success scenario continues from step 1
 ```
 
-##### Extension 3a: The system fails to mark the Stitch as unstitched
+**Extension 3a: The system fails to mark the Stitch as unstitched**
 
 ```
 1. The system alerts the user of the error that occurred and caused it to fail to mark the Stitch as unstitched
